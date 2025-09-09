@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List App</title>
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --success: #198754;
+      --danger: #dc3545;
+      --bg-light: #f8f9fa;
+      --text-dark: #212529;
+      --radius: 10px;
+      --transition: all 0.3s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      color: var(--text-dark);
+    }
+
+    .todo-container {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border: 1px solid #ced4da;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+    }
+
+    button.add-btn {
+      padding: 0.6rem 1.2rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: bold;
+      transition: var(--transition);
+    }
+
+    button.add-btn:hover {
+      background-color: #0b5ed7;
+    }
+
+    ul.todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    li.todo-item {
+      background-color: #f8f9fa;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    li.todo-item.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+      color: gray;
+    }
+
+    .todo-text {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: 1rem;
+    }
+
+    button.complete-btn,
+    button.delete-btn {
+      border: none;
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.complete-btn {
+      background-color: var(--success);
+      color: white;
+    }
+
+    button.complete-btn:hover {
+      background-color: #155724;
+    }
+
+    button.delete-btn {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    button.delete-btn:hover {
+      background-color: #bb2d3b;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .input-group {
+        flex-direction: column;
+      }
+
+      button.add-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-container">
+    <h1>📝 My To-Do List</h1>
+
+    <div class="input-group">
+      <input type="text" id="todoInput" placeholder="Enter a new task..." />
+      <button class="add-btn" onclick="addTodo()">Add</button>
+    </div>
+
+    <ul class="todo-list" id="todoList">
+      <!-- Tasks will appear here -->
+    </ul>
+  </div>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const taskText = input.value.trim();
+
+      if (taskText === "") return;
+
+      const todoList = document.getElementById("todoList");
+
+      // Create list item
+      const li = document.createElement("li");
+      li.className = "todo-item";
+
+      // Task text span
+      const span = document.createElement("span");
+      span.className = "todo-text";
+      span.textContent = taskText;
+      span.onclick = () => {
+        li.classList.toggle("completed");
+      };
+
+      // Button group
+      const btnGroup = document.createElement("div");
+      btnGroup.className = "btn-group";
+
+      // Complete button
+      const completeBtn = document.createElement("button");
+      completeBtn.className = "complete-btn";
+      completeBtn.textContent = "✓";
+      completeBtn.title = "Mark Complete";
+      completeBtn.onclick = () => {
+        li.classList.toggle("completed");
+      };
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete-btn";
+      deleteBtn.textContent = "🗑️";
+      deleteBtn.title = "Delete Task";
+      deleteBtn.onclick = () => {
+        todoList.removeChild(li);
+      };
+
+      btnGroup.appendChild(completeBtn);
+      btnGroup.appendChild(deleteBtn);
+
+      li.appendChild(span);
+      li.appendChild(btnGroup);
+
+      todoList.appendChild(li);
+
+      input.value = "";
+      input.focus();
+    }
+
+    // Allow Enter key to submit
+    document.getElementById("todoInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        addTodo();
+      }
+    });
+  </script>
+
+</body>
+</html>
